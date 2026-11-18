@@ -6,9 +6,9 @@ The goal of this document is to summarize the main flow and core ideas presented
 
 
 ## Overall structure
-+ The transformer is consisted of two major components - 
-    1. an encoding component - consisting **Encoders**
-    2. a decoding component - consisting **Decoders**
++ The transformer consists of two major components - 
+    1. an encoding component - consisting of **Encoders**
+    2. a decoding component - consisting of **Decoders**
 
 + The encoding component is basically a stack of encoders (the [original paper ](https://arxiv.org/abs/1706.03762) stacks 6 of them on top of each other). The decoding component is a stack of decoders of the same number.
 + Each encoder has 2 components/sub-layers:
@@ -37,22 +37,23 @@ The goal of this document is to summarize the main flow and core ideas presented
 ## Steps of Self-attention:
 
 ### Step 1:
-For each input vectors (here, let's assume that the vectors are the word embeddings, like they will be for the **first** or bottom-most encoder only), we create 3 vectors:
+For each input vector (here, let's assume that the vectors are the word embeddings, like they will be for the **first** or bottom-most encoder only), we create 3 vectors:
 
 1. A **Query** vector
 2. A **Key** vector
 3. A **Value** vector
 
 <small>
-<u>Note:</u> These vectors are created by multiplying the embedding by the matrices that we **train** during the training process.
+<u>Note:</u> These vectors are created by multiplying the embedding by the matrices that we <b>train</b> during the training process.
+
 
 It will be like this:<br>
-+ We have a a vector (word), X<sub>1</sub> of size 512, or, X <sub>1</sub><sup>(1 x 512)</sup>
++ We have a vector (word), X<sub>1</sub> of size 512, or, X <sub>1</sub><sup>(1 x 512)</sup>
 
-+ We have a weight matrix, **W <sup>Q </sup>** (for Query) of size 512 x 64
++ We have a weight matrix, <b>W <sup>Q </sup></b> (for Query) of size 512 x 64
 + We multiply these two and get the Query vector, **q<sub>1</sub>**, of size 64, or q<sub>1</sub><sup>(1 x 64)</sup>.
 
-Exact similar operations are done for obtaining Key vector(k<sub>1</sub>) and Value vector (v<sub>1</sub>) for the first word X<sub>1</sub>.
+Exact similar operations are done for obtaining Key vector (k<sub>1</sub>) and Value vector (v<sub>1</sub>) for the first word X<sub>1</sub>.
 </small>
 
 ### Step 2:
@@ -76,11 +77,11 @@ Next we do **Softmax** over the score.<br>
 
 <small>
 <u>Note:</u><br> The softmax score determines how much each word will be expressed at this position.<br> 
-Clearly, the word **at this position itself** will have the highest softmax score, but it is useful sometimes to attend to another word that is relevant to the current word.
+Clearly, the word <b></b>at this position itself<\b> will have the highest softmax score, but it is useful sometimes to attend to another word that is relevant to the current word.
 </small>
 
 ### Step 5:
-Multiply each **value vactor** with the softmax score.<br>This will suppress the values of the vectors/words which are irrelevant.
+Multiply each **value vector** with the softmax score.<br>This will suppress the values of the vectors/words which are irrelevant.
 
 ### Step 6:
 
@@ -125,7 +126,7 @@ Each row of Z is the sum vector we want.
 
 "With multi-headed attention we have not only one, but multiple sets of Query/Key/Value weight matrices. The paper uses eight attention heads, so we end up with eight sets for each encoder/decoder."
 
-So, We basically have 8 different Q, K, V matrices and hence 8 differenr Z matrices for each word/vector.
+So, we basically have 8 different Q, K, V matrices and hence 8 different Z matrices for each word/vector.
 
 **But**, the FFNN does not expect 8 matrices. It is expecting a single matrix (a vector for each word). <br>
 
@@ -154,7 +155,7 @@ Each sub-layer (self-attention, ffnn) in each encoder has a residual connection 
 + The output of the top encoder is then transformed into a set of attention vectors K and V. These are to be used by **each decoder** in its Encoder-Decoder Attention layer.<br> 
 This helps the decoder focus on appropriate places in the input sequence.
 
-+ The output of each step is fed to the bottom decoder in the **next time step**. The decoders passes them upwards just like the encoders did.<br>
++ The output of each step is fed to the bottom decoder in the **next time step**. The decoders pass them upwards just like the encoders did.<br>
 We also add positional encodings to the decoder inputs.
 
 + This process is repeated for each vector until we reach a special symbol (< end of sentence >).
@@ -162,7 +163,7 @@ We also add positional encodings to the decoder inputs.
 <small>
 <u>Note:</u><br>
 
-+ The self attention layers in the decoder is only allowed to attend to **earlier positions** in the output sequence, **unlike the encoder**. This is done by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.
++ The self-attention layers in the decoder is only allowed to attend to **previous positions** in the output sequence, **unlike the encoder**. This is done by masking future positions (setting them to -inf) before the softmax step in the self-attention calculation.
 
 + The Encoder-Decoder Attention layer works similar to multiheaded self-attention, except it 
     1. creates its Queries matrix from the layer **below** it
