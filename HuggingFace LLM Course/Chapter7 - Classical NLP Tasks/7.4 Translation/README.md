@@ -189,8 +189,8 @@ $$\text{BLEU}
 \left(
 P_1 \times P_2 \times P_3 \times P_4
 \right)^{1/4}
-\
 $$
+
 
 where:
 
