@@ -55,17 +55,20 @@ Matching words:
 Number of matches = 3<br>
 Total generated words = 4
 
-
-$ \text{Precision} = \frac{\text{Number of matching words}}{\text{Number of generated words}}$
+$$
+\text{Precision} = \frac{\text{Number of matching words}}{\text{Number of generated words}}
+$$
 
 Example:
 
 Generated: **I have six years**<br>
 Reference: **I am six years old**
 
-Matching words: \(I\), \(six\), \(years\)
+Matching words: $I$, $six$, $years$
 
-$\text{Precision} = \frac{3}{4} = 0.75$
+$$
+\text{Precision} = \frac{3}{4} = 0.75
+$$
 
 ---
 
@@ -105,11 +108,15 @@ Word "six" appears only once in reference.
 
 Therefore:
 
-$\text{Modified Precision} = \frac{1}{5} = 0.2$ 
+$$
+\text{Modified Precision} = \frac{1}{5} = 0.2
+$$
 
 instead of
 
-$\frac{5}{5} = 1.0$
+$$
+\frac{5}{5} = 1.0
+$$
 
 This penalizes repetitive outputs.
 
@@ -166,13 +173,15 @@ Reference 4-gram:
 
 Match count:
 
-\[
+$$
 0
-\]
+$$
 
 Thus,
 
-$P_4 = 0$
+$$
+P_4 = 0
+$$
 
 which lowers the overall BLEU score.
 
@@ -184,13 +193,9 @@ BLEU combines n-gram precisions using the **geometric mean**.
 
 For BLEU-4:
 
-$$\text{BLEU}
-=
-\left(
-P_1 \times P_2 \times P_3 \times P_4
-\right)^{1/4}
 $$
-
+\text{BLEU} = \left( P_1 \times P_2 \times P_3 \times P_4 \right)^{1/4}
+$$
 
 where:
 
@@ -205,12 +210,15 @@ where:
 
 Suppose:
 
-
-$P_1 = 0.8, P_2 = 0.6, P_3 = 0.4, P_4 = 0$
+$$
+P_1 = 0.8, \quad P_2 = 0.6, \quad P_3 = 0.4, \quad P_4 = 0
+$$
 
 Then
 
-$\text{BLEU} = (0.8 \times 0.6 \times 0.4 \times 0)^{1/4} = 0$
+$$
+\text{BLEU} = (0.8 \times 0.6 \times 0.4 \times 0)^{1/4} = 0
+$$
 
 Even one zero precision can make BLEU zero.
 
@@ -263,21 +271,23 @@ BLEU wants a translation to perform well across **all n-gram levels** (1-gram, 2
 
 Suppose:
 
-$ P_1 = 1.0,\quad
-P_2 = 1.0,\quad
-P_3 = 1.0,\quad
-P_4 = 0$
+$$
+P_1 = 1.0, \quad P_2 = 1.0, \quad P_3 = 1.0, \quad P_4 = 0
+$$
 
 Then:
 
-$ \text{AM} = \frac{P_1 + P_2 + P_3 + P_4}{4} = \frac{1 + 1 + 1 + 0}{4} = 0.75 $
+$$
+\text{AM} = \frac{P_1 + P_2 + P_3 + P_4}{4} = \frac{1 + 1 + 1 + 0}{4} = 0.75
+$$
 
 A score of **0.75** looks quite good, even though there was **no matching 4-gram**.
 
 **But**
 
-$ \text{GM} = (P_1 P_2 P_3 P_4)^{1/4} = (1 \times 1 \times 1 \times 0)^{1/4} =
-0$
+$$
+\text{GM} = (P_1 P_2 P_3 P_4)^{1/4} = (1 \times 1 \times 1 \times 0)^{1/4} = 0
+$$
 
 The score becomes **0**, correctly indicating that the translation failed to preserve longer word sequences.
 
@@ -327,9 +337,6 @@ SacreBLEU performs the tokenization internally before computing the score.
 ### Key Takeaway
 
 SacreBLEU is preferred over traditional BLEU because it removes tokenization inconsistencies, making evaluation more reliable, reproducible, and fair.
-
-
-
 
 
 # Quick Exam Notes
