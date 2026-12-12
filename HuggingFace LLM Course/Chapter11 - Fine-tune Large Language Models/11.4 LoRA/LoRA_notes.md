@@ -18,9 +18,9 @@
 5. [LoRA Architecture and Forward Pass](#5-lora-architecture-and-forward-pass)
 6. [Numerical Example: Computing a LoRA Update](#6-numerical-example-computing-a-lora-update)
 7. [Theoretical Foundations of LoRA](#7-theoretical-foundations-of-lora)
-   - [7.1 Intrinsic Dimensionality](#71-intrinsic-dimensionality)
-   - [7.2 Low-Rank Task-Specific Updates](#72-low-rank-task-specific-updates)
-   - [7.3 Singular Value Decomposition (SVD)](#73-singular-value-decomposition-svd)
+  - [7.1 Intrinsic Dimensionality](#71-intrinsic-dimensionality)
+  - [7.2 Low-Rank Task-Specific Updates](#72-low-rank-task-specific-updates)
+  - [7.3 Singular Value Decomposition (SVD)](#73-singular-value-decomposition-svd)
 8. [How LoRA Learns: Gradient Descent](#8-how-lora-learns-gradient-descent)
 9. [LoRA Initialization](#9-lora-initialization)
 10. [Parameter and Memory Efficiency](#10-parameter-and-memory-efficiency)
@@ -195,7 +195,7 @@ $$
 All rows are linearly dependent on the first row. Only one row is linearly independent. Therefore:
 
 $$
-\operatorname{rank}(A) = 1
+\mathrm{rank}(A) = 1
 $$
 
 Although the matrix contains nine elements, its effective dimensionality is one.
@@ -238,7 +238,7 @@ $$
 r \ll \min(d_{in}, d_{out})
 $$
 
-Here, $r$ is the **rank (bottleneck dimension)** of the adaptation. More precisely, $r$ is an upper bound: $\operatorname{rank}(BA) \le r$.
+Here, $r$ is the **rank (bottleneck dimension)** of the adaptation. More precisely, $r$ is an upper bound: $\mathrm{rank}(BA) \le r$.
 
 ### 4.2 Parameter reduction
 
@@ -387,8 +387,7 @@ $$
 $$
 BA =
 \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}
-\begin{bmatrix} 1 & 0 & -1 \end{bmatrix}
-=
+\begin{bmatrix} 1 & 0 & -1 \end{bmatrix} =
 \begin{bmatrix}
 1 & 0 & -1 \\
 2 & 0 & -2 \\
@@ -404,8 +403,7 @@ s\,BA = 2
 1 & 0 & -1 \\
 2 & 0 & -2 \\
 3 & 0 & -3
-\end{bmatrix}
-=
+\end{bmatrix} =
 \begin{bmatrix}
 2 & 0 & -2 \\
 4 & 0 & -4 \\
@@ -427,14 +425,12 @@ W_{\text{effective}} =
 1 & 2 & 3 \\
 4 & 5 & 6 \\
 7 & 8 & 9
-\end{bmatrix}
-+
+\end{bmatrix} +
 \begin{bmatrix}
 2 & 0 & -2 \\
 4 & 0 & -4 \\
 6 & 0 & -6
-\end{bmatrix}
-=
+\end{bmatrix} =
 \begin{bmatrix}
 3 & 2 & 1 \\
 8 & 5 & 2 \\
@@ -512,13 +508,13 @@ $$
 Notice that:
 
 $$
-R_2 = \tfrac{1}{2}R_1, \qquad R_3 = \tfrac{3}{2}R_1
+R_2 = \frac{1}{2}R_1, \qquad R_3 = \frac{3}{2}R_1
 $$
 
 Therefore:
 
 $$
-\operatorname{rank}(\Delta W) = 1
+\mathrm{rank}(\Delta W) = 1
 $$
 
 Although the matrix contains nine entries, it can be represented as $\Delta W = BA$ with:
@@ -599,7 +595,7 @@ $$
 According to the **Eckart–Young theorem**, this is the best rank-2 approximation in the Frobenius norm. The approximation error is:
 
 $$
-\lVert M - M_2 \rVert_F = 0.1
+\Vert M - M_2 \Vert_F = 0.1
 $$
 
 More generally, if the singular values are ordered from largest to smallest:
@@ -608,10 +604,10 @@ $$
 \sigma_1 \ge \sigma_2 \ge \cdots \ge \sigma_n
 $$
 
-the best rank-$r$ approximation has error:
+the best approximation of rank $r$ has error:
 
 $$
-\lVert M - M_r \rVert_F = \sqrt{\sum_{i=r+1}^{n} \sigma_i^2}
+\Vert M - M_r \Vert_F = \sqrt{\sum_{i=r+1}^{n} \sigma_i^2}
 $$
 
 #### Connection to LoRA
@@ -871,7 +867,7 @@ where:
 Attention is calculated as:
 
 $$
-\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^{T}}{\sqrt{d_k}}\right)V
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^{T}}{\sqrt{d_k}}\right)V
 $$
 
 ### 11.2 Applying LoRA to attention projections
@@ -971,7 +967,7 @@ Numerical precision and model compatibility should be considered when merging an
 The rank $r$ controls the **maximum rank** of the adaptation. Recall $\Delta W = BA$. Therefore:
 
 $$
-\operatorname{rank}(\Delta W) \le r
+\mathrm{rank}(\Delta W) \le r
 $$
 
 ### 13.1 Parameter comparison
@@ -1069,7 +1065,7 @@ LoRA is powerful, but it has limitations.
 Suppose an ideal full fine-tuning update has rank 100:
 
 $$
-\operatorname{rank}(\Delta W) = 100
+\mathrm{rank}(\Delta W) = 100
 $$
 
 But we choose $r = 4$. The LoRA adapter cannot represent that update exactly; it must find an approximation.
@@ -1120,7 +1116,7 @@ $$
 
 **Step 5: Calculate gradients**
 
-Define $g = \dfrac{\partial \mathcal{L}}{\partial y}$. Then:
+Define $g = \frac{\partial \mathcal{L}}{\partial y}$. Then:
 
 $$
 \frac{\partial \mathcal{L}}{\partial B} = \frac{\alpha}{r}\, g\,(Ax)^{T}
@@ -1176,8 +1172,7 @@ The LoRA rank is $r = 16$. Calculate:
 2. The number of LoRA parameters
 3. The parameter reduction ratio
 
-<details>
-<summary><b>Solution</b></summary>
+#### Solution
 
 Full fine-tuning:
 
@@ -1199,8 +1194,6 @@ $$
 
 **Answer:** 64 times fewer trainable parameters.
 
-</details>
-
 ### Exercise 2: Matrix multiplication
 
 Given:
@@ -1213,14 +1206,12 @@ $$
 
 Calculate $BA$.
 
-<details>
-<summary><b>Solution</b></summary>
+#### Solution
 
 $$
 BA =
 \begin{bmatrix} 3 \\ 4 \end{bmatrix}
-\begin{bmatrix} 1 & 2 \end{bmatrix}
-=
+\begin{bmatrix} 1 & 2 \end{bmatrix} =
 \begin{bmatrix}
 3 & 6 \\
 4 & 8
@@ -1229,22 +1220,17 @@ $$
 
 The resulting matrix has rank 1.
 
-</details>
-
 ### Exercise 3: LoRA scaling
 
 Suppose $r = 8$ and $\alpha = 16$. Calculate the scaling factor.
 
-<details>
-<summary><b>Solution</b></summary>
+#### Solution
 
 $$
 s = \frac{\alpha}{r} = \frac{16}{8} = 2
 $$
 
 The LoRA update is multiplied by 2.
-
-</details>
 
 ### Exercise 4: Gradient interpretation
 
@@ -1256,8 +1242,7 @@ $$
 
 What happens when $B = 0$?
 
-<details>
-<summary><b>Solution</b></summary>
+#### Solution
 
 Substituting:
 
@@ -1273,8 +1258,6 @@ $$
 
 This explains the behavior of the standard LoRA initialization.
 
-</details>
-
 ### Exercise 5: SVD approximation
 
 Suppose the singular values of a matrix are:
@@ -1285,18 +1268,15 @@ $$
 
 Calculate the Frobenius approximation error when using a rank-2 approximation.
 
-<details>
-<summary><b>Solution</b></summary>
+#### Solution
 
 The Eckart–Young theorem gives:
 
 $$
-\lVert M - M_2 \rVert_F = \sqrt{\sum_{i=3}^{3} \sigma_i^2} = \sqrt{2^2} = 2
+\Vert M - M_2 \Vert_F = \sqrt{\sum_{i=3}^{3} \sigma_i^2} = \sqrt{2^2} = 2
 $$
 
 **Answer:** the error is 2.
-
-</details>
 
 ---
 
