@@ -29,6 +29,8 @@ nlp/
 **/models/
 HuggingFace LLM Course/Chapter7 - Classical NLP Tasks/7.3 Fine-tuning a Masked Language Model/distilbert-base-uncased-finetuned-imdb*
 HuggingFace LLM Course/Chapter7 - Classical NLP Tasks/7.4 Translation/marian-finetuned-kde4-en-to-fr*
+**/sft_output/
+**/SmolLM2-FT-MyDataset/
 
 
 # Model weights
