@@ -31,6 +31,7 @@ HuggingFace LLM Course/Chapter7 - Classical NLP Tasks/7.3 Fine-tuning a Masked L
 HuggingFace LLM Course/Chapter7 - Classical NLP Tasks/7.4 Translation/marian-finetuned-kde4-en-to-fr*
 **/sft_output/
 **/SmolLM2-FT-MyDataset/
+**/SmolLM2-FT-Haiku/
 
 
 # Model weights
